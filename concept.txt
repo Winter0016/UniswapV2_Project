@@ -1,0 +1,106 @@
+🚀 Project Concept: “ZapLock — One-Click Liquidity + Locking System”
+🔧 Core Idea
+
+ZapLock lets users or project owners:
+
+Provide liquidity with just one token (Zap in).
+
+Automatically lock their LP tokens for a chosen duration — all in one single transaction.
+
+In short:
+
+ZapLock = UniswapV2 Liquidity Zapper + Time-Locked LP Manager
+
+💡 Why It Exists
+
+In normal UniswapV2:
+
+To become an LP, users must manually hold both tokens in equal value.
+
+New projects often rug pull by removing liquidity after launch.
+
+ZapLock solves both:
+
+Simplifies LP creation → “One token in, liquidity out.”
+
+Secures LP → locks LP tokens for a set time.
+
+⚙️ How It Works (Step-by-Step)
+1️⃣ User calls zapAndLock()
+
+User provides:
+
+One token (e.g., ETH),
+
+Pair address or target token (e.g., ETH/USDC),
+
+Lock duration (e.g., 180 days).
+
+2️⃣ Contract performs:
+
+Swap half of the input token → the other token (using UniswapV2 swap).
+
+Add liquidity via IUniswapV2Router.addLiquidity.
+
+Receives LP tokens.
+
+Locks LP tokens in the same transaction:
+
+lockInfo[msg.sender] = Lock({
+    amount: lpAmount,
+    unlockTime: block.timestamp + lockDuration
+});
+
+
+Emits an event like LiquidityZappedAndLocked(msg.sender, pair, lpAmount, unlockTime).
+
+3️⃣ After lock expires
+
+User can call unlockLP() to withdraw their LP tokens.
+
+🔒 Security & Trust
+
+LP tokens are held by contract until unlock time.
+
+Users cannot withdraw early (prevents rug pulls).
+
+Uses UniswapV2 router safely for all swaps and liquidity actions.
+
+Optional: Owner (or governance) can disable early unlocks or force lock extension.
+
+🧩 Smart Contract Architecture
+ZapLock.sol
+ ├─ interacts with UniswapV2 Router & Factory
+ ├─ performs token swap & addLiquidity (Zap)
+ ├─ manages LP lock registry (Lock Manager)
+ └─ emits events for tracking locks
+
+🧠 Tech Stack
+
+Solidity ^0.8.x
+
+UniswapV2 Router + Factory + Pair interfaces
+
+OpenZeppelin Ownable, SafeERC20
+
+Compatible with any UniswapV2 fork (SushiSwap, PancakeSwap, etc.)
+
+🎯 Benefits
+For Users	For Project Owners
+One-click liquidity provisioning	Prevents rug-pull accusations
+Fewer approvals and transactions	Builds investor trust
+Automated LP management	Shows transparency & seriousness
+🧱 Optional Future Add-ons
+
+ZapOut: Withdraw LP → receive one token back (reverse process).
+
+Lock extension / partial unlocks.
+
+UI dashboard showing all locked LPs.
+
+Referral system rewarding zappers.
+
+🔥 In short
+
+ZapLock makes DeFi liquidity simple and secure.
+“From one token → to liquidity → to locked LP, in one click.”
