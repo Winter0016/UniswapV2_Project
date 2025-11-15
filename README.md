@@ -4,6 +4,17 @@ This project integrates a UniswapV2-style decentralized exchange with an **upgra
 
 ---
 
+## Contract Addresses
+- **DSCEngine** : 0x2E8251313B8B5D6f30220af8f99B62d778928715
+- **StableCoin(PH Coin)**: 0xa710a01bB26edE33A7fa42D15F3aB6f4eA124eE0
+- **Uniswapv2** : 0xc1919dE081B9948fdd710845Feb769F25FAA0cea
+- **Factory** : 0xF62c03E08ada871A0bEb309762E260a7a6a880E6
+- **Router** : 0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3
+- **WETH** : 0xdd13E55209Fd76AfE204dBda4007C227904f0a81
+- **WBTC** : 0x60A486702b52CdDDa161350Ec7148CD029F2BC8A
+
+
+
 ## Features
 
 ### UniswapV2 Enhancements
